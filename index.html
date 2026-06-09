@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Propuesta OEE | La Sante</title>
+    <!-- Fuentes modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header con gradiente */
+        .hero {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1b4a6e 100%);
+            color: white;
+            padding: 60px 0 48px;
+            border-radius: 0 0 32px 32px;
+            margin-bottom: 48px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .hero-text {
+            flex: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .hero-text .badge {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-logo {
+            flex: 1;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 48px;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-logo i {
+            font-size: 3.5rem;
+            color: #7dd3fc;
+            margin-bottom: 12px;
+        }
+
+        .hero-logo h3 {
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        /* Sección resumen */
+        .summary {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            margin-bottom: 48px;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .summary h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0f2b3d;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .summary h2 i {
+            color: #1b4a6e;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .stat-card {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.15);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: #1e6f9f;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        /* Contenedor del dashboard */
+        .dashboard-section {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 48px;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f2b3d;
+        }
+
+        .dashboard-header span {
+            font-size: 0.85rem;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        .iframe-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 32px 0;
+            border-radius: 28px 28px 0 0;
+            margin-top: 32px;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer .note {
+            background: #1e293b;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .footer i {
+            margin-right: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 1.8rem; }
+            .hero-content { flex-direction: column; text-align: center; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .container { padding: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="badge">
+                    <i class="fas fa-chart-line"></i> Propuesta                </div>
+                <h1>Tableros OEE para La Sante</h1>
+                <p>Monitoreo en tiempo real de la Eficiencia Global de Equipos. Toma de decisiones basada en datos para maximizar la productividad y reducir pérdidas.</p>
+            </div>
+            <div class="hero-logo">
+                <i class="fas fa-heartbeat"></i>
+                <h3>La Sante</h3>
+                <p style="font-size: 0.8rem; opacity: 0.8;"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Resumen ejecutivo -->
+        <div class="summary">
+            <h2><i class="fas fa-chart-pie"></i> OEE en La Sante?</h2>
+            <p>El indicador OEE (Overall Equipment Effectiveness) permite medir el verdadero rendimiento de sus equipos productivos. Con esta solución, podrá identificar rápidamente las pérdidas por disponibilidad, rendimiento y calidad.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-stopwatch"></i>
+                    <h3>Disponibilidad</h3>
+                    <p>Registre paradas planificadas y no planificadas. Maximice el tiempo operativo.</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Rendimiento</h3>
+                    <p>Compare la velocidad real vs. la teórica. Detecte microparadas y pérdidas de ritmo.</p>
+                </div>
+               
+            </div>
+        </div>
+
+        <!-- Dashboard OEE incrustado -->
+        <div class="dashboard-section">
+            <div class="dashboard-header">
+                <h2><i class="fas fa-tv"></i> Panel OEE – Demostración interactiva</h2>
+                <span><i class="fas fa-lock-open"></i> Datos simulados / prueba</span>
+            </div>
+            <div class="iframe-container">
+                <!-- ⚠️ IMPORTANTE: Reemplaza el siguiente iframe con el que generaste en Power BI (Publicar en web) -->
+                <iframe title="Reporte OEE La Sante" 
+                        src="https://app.powerbi.com/view?r=eyJrIjoiZjE0NjQ3ZDYtZTk2OC00YTQ0LWFiYjQtNmRmNWIwNGVmYWY1IiwidCI6IjI2YzM5OTAwLTNlNjItNDVmMi1hMzZkLTFkZTcwNTIwZTIyMyIsImMiOjR9" 
+                        frameborder="0" 
+                        allowFullScreen="true">
+                </iframe>
+                <!-- FIN DEL IFRAME - PON AQUÍ EL TUYO -->
+            </div>
+            <p style="margin-top: 16px; font-size: 0.85rem; color: #475569; text-align: center;">
+                <i class="fas fa-info-circle"></i> El tablero es interactivo: filtre por línea, turno o fecha. Los datos se actualizan desde Power BI.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container footer-content">
+            <div>
+                
+            </div>
+            <div class="note">
+                <i class="fas fa-chart-simple"></i> Propuesta OEE · Datos confidenciales para La Sante
+            </div>
+        </div>
+    </div>
+</body>
+</html>
